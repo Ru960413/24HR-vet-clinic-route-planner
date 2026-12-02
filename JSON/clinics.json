@@ -1620,7 +1620,7 @@
     "lng": 120.20098949999999,
     "place_id": "ChIJr0lz5GB2bjQRigWMaZsquYw",
     "last_verified": null,
-    "active": true,
+    "active": false,
     "district_en": "West Central District",
     "species": [
       "dog",
