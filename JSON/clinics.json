@@ -2153,5 +2153,35 @@
     "er_off_days": [
       3
     ]
+  },
+  {
+    "name_zh": "菁禾動物醫院",
+    "name_en": "Jing He Animal Hospital",
+    "address_zh": "嘉義市西區博愛路二段670號",
+    "address_en": "No. 670, Sec. 2, Bo'ai Rd., West Dist., Chiayi City",
+    "city_zh": "嘉義市",
+    "city_en": "Chiayi City",
+    "district_zh": "西區",
+    "district_en": "West District",
+    "note_zh": "每日看診至凌晨02:00。2026-09 新開幕，開幕初期建議先電話確認",
+    "note_en": "Open daily until 2AM. Newly opened Sep 2026 — call ahead during the opening period",
+    "phone": "05-286-0116",
+    "emergency_phone": "",
+    "website": "",
+    "lat": 23.4693449,
+    "lng": 120.4287195,
+    "place_id": "ChIJ4U1EzG6XbjQRFQDo8zyLMQM",
+    "last_verified": "2026-12-02",
+    "active": true,
+    "species": [
+      "dog",
+      "cat"
+    ],
+    "species_verified": true,
+    "er_hours": [
+      9,
+      2
+    ],
+    "er_hours_quality": "exact"
   }
 ]
