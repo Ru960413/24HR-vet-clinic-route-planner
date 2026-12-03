@@ -28,6 +28,7 @@
   </body>
 
   <footer>
+    <p>{% if lang|default('zh') == 'zh' %}🛶 撿到受傷的野生動物？<a href="https://www.wildonetaiwan.org/rescue" target="_blank" rel="noopener" class="footer-link" data-goatcounter-click="wildlife/footer">先安置、再聯繫救傷單位（野灣救援指引）</a>{% else %}🛶 Found injured wildlife? <a href="https://www.wildonetaiwan.org/rescue" target="_blank" rel="noopener" class="footer-link" data-goatcounter-click="wildlife/footer">Shelter it first, then contact a rescue station (WildOne guide)</a>{% endif %}</p>
     <p><a href="/about/{{ lang|default('zh') }}" class="footer-link">Made with 🐾 by Laisa & 夜燈</a></p>
   </footer>
 </html>
