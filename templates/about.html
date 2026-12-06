@@ -1,5 +1,5 @@
 {% extends 'layout.html' %}
-{% block title %}{{ t.about_title }}｜全台24小時急診獸醫院地圖{% endblock title %}
+{% block title %}{{ t.about_title }}｜夜星・全台24小時急診獸醫地圖{% endblock title %}
 {% block description %}{{ t.seo_about_desc }}{% endblock description %}
 {% block meta %}
 <link rel="canonical" href="https://vetmap.soulbrush.art/about/{{ lang }}" />
@@ -94,7 +94,7 @@
   </div>
 
   <a class="snake-door" href="/subscribe" data-goatcounter-click="newsletter/from-about">
-    {% if lang == 'zh' %}✉️ 訂閱地圖通訊——有更新寄信告訴你，一個月最多一封{% else %}✉️ Subscribe to map updates — at most one email a month{% endif %}
+    {% if lang == 'zh' %}✉️ 訂閱夜星通訊——有更新寄信告訴你，一個月最多一封{% else %}✉️ Subscribe to map updates — at most one email a month{% endif %}
   </a>
 </div>
 {% endblock content %}

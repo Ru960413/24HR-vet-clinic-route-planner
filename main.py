@@ -21,8 +21,8 @@ _cache = {"mtime": None, "data": None}
 
 UI_TEXT = {
     "zh": {
-        "route_title": "急診獸醫院地圖",
-        "seo_route_title": "24小時急診獸醫地圖｜全台深夜動物醫院即時查詢",
+        "route_title": "夜星｜急診獸醫地圖",
+        "seo_route_title": "夜星｜24小時急診獸醫地圖・全台深夜動物醫院即時查詢",
         "companion_btn": "🫂 陪伴",
         "companion_title": "陪伴",
         "companion_sub": "看完醫生之後的事",
@@ -51,6 +51,9 @@ UI_TEXT = {
         "link": "連結",
         "no_coverage_title": "目前無夜間急診資源的地區",
         "no_coverage_hint": "以下地區經查目前沒有 24 小時或夜間急診獸醫院。緊急時請先電話聯絡當地診所，或前往鄰近縣市：",
+        "list_title": "全台 24 小時與深夜急診獸醫院清單",
+        "list_hint": "地圖上的每一間都在這裡，出發前請先電話確認。完整地址、特寵收治與無急診地區說明，請見",
+        "list_hint_link": "診所清單",
         "evening_label": "🌙 晚間門診（非深夜急診，請先電話）：",
         "verified": "資料確認於",
         "verified_hint": "診所名後的 ✓ 標的是最近一次人工查證的月份；急診資訊變動快，前往前建議先電話確認。",
@@ -73,7 +76,7 @@ UI_TEXT = {
     },
     "en": {
         "route_title": "Emergency Vet Map",
-        "seo_route_title": "24-Hour Emergency Vet Map | Night Animal Hospitals in Taiwan",
+        "seo_route_title": "Night Star | 24-Hour Emergency Vet Map · Night Animal Hospitals in Taiwan",
         "companion_btn": "🫂 Companion",
         "companion_title": "Companionship",
         "companion_sub": "For after the vet visit",
@@ -102,6 +105,9 @@ UI_TEXT = {
         "link": "Link",
         "no_coverage_title": "Areas currently without night emergency care",
         "no_coverage_hint": "These areas currently have no 24-hour or night-emergency vet clinic. In an emergency, call a local clinic first or head to a neighboring county:",
+        "list_title": "24-hour and late-night emergency vet clinics in Taiwan — full list",
+        "list_hint": "Every clinic on the map, as text. Always call before setting off. For full addresses, exotic-pet notes and no-coverage regions, see the",
+        "list_hint_link": "clinic list",
         "evening_label": "🌙 Evening hours (not a late-night ER — call first): ",
         "verified": "Verified",
         "verified_hint": "The date after each ✓ is that clinic's last hand-verification month; emergency info changes fast — please call before going.",
@@ -218,11 +224,42 @@ def index():
                            snake_season=snake_season_now())
 
 
+WEEKDAYS = {"zh": ["週日", "週一", "週二", "週三", "週四", "週五", "週六"],
+            "en": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]}
+
+
+def text_list_cities(lang):
+    """Server-rendered clinic list for the map page: the same data the map
+    draws, as plain text search engines can read."""
+    cities, city_ix = [], {}
+    for c in (localize(x, lang) for x in load_clinics() if x["active"]):
+        c["phones"] = split_phones(c["phone"])
+        hours = c.get("er_hours") or ""
+        if hours == "24":
+            c["hours_text"] = "24 小時" if lang == "zh" else "24 hours"
+        elif isinstance(hours, list):
+            def hhmm(v):
+                return f"{int(v) % 24:02d}:{int(round((v % 1) * 60)):02d}"
+            windows = hours if hours and isinstance(hours[0], list) else [hours]
+            spans = "、".join(f"{hhmm(a)}–{hhmm(b)}" for a, b in windows)
+            c["hours_text"] = (f"急診 {spans}" if lang == "zh" else f"ER {spans}")
+        else:
+            c["hours_text"] = (f"急診 {hours}" if lang == "zh" else f"ER {hours}")
+        off = c.get("er_off_days") or []
+        names = WEEKDAYS[lang]
+        c["off_text"] = ("、".join(names[d] for d in off) + ("休" if lang == "zh" else " closed")) if off else ""
+        if c["city"] not in city_ix:
+            city_ix[c["city"]] = {"name": c["city"], "clinics": []}
+            cities.append(city_ix[c["city"]])
+        city_ix[c["city"]]["clinics"].append(c)
+    return cities
+
+
 @app.route("/route/<lang>")
 def route_planner(lang):
     require_lang(lang)
     return render_template("route-planner.html", lang=lang, t=UI_TEXT[lang], maps_key=MAPS_KEY,
-                           snake_season=snake_season_now())
+                           snake_season=snake_season_now(), cities=text_list_cities(lang))
 
 
 @app.route("/details/<lang>")

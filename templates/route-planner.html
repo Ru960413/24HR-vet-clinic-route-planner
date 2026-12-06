@@ -25,6 +25,25 @@
 {% endif %}
 <div id="filter-bar"></div>
 <div id="map" data-lang="{{ lang }}"></div>
+
+{# Server-rendered text layer: the map's data as readable text (for people
+   who prefer a list, and for search engines that can't read JS markers). #}
+<section class="map-list">
+  <details>
+    <summary><h2>{{ t.list_title }}</h2></summary>
+    <p class="map-list-hint">{{ t.list_hint }}<a href="/details/{{ lang }}">{{ t.list_hint_link }}</a>{{ '。' if lang == 'zh' else '.' }}</p>
+    {% for city in cities %}
+    <h3>{{ city.name }}</h3>
+    <ul>
+      {% for c in city.clinics %}
+      <li><strong>{{ c.name }}</strong>（{{ c.district }}）｜{{ c.hours_text }}{% if c.off_text %}・{{ c.off_text }}{% endif %}
+        {%- for p in c.phones %}｜<a href="tel:{{ p.tel }}">{{ p.label }}</a>{% endfor %}
+        {%- if c.note %}｜{{ c.note }}{% endif %}</li>
+      {% endfor %}
+    </ul>
+    {% endfor %}
+  </details>
+</section>
 {% endblock content %}
 
 {% block script %}
